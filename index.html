@@ -365,7 +365,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 </style>
 </head>
-<body class="s-prod" id="top" data-wa="" data-tg="https://t.me/+79223542421" data-max="">
+<body class="s-prod" id="top" data-tg="https://t.me/+79223542421" data-max="" data-msg-channel="vk" data-msg-user="permskistil">
 <header class="s-bar" data-s-bar>
   <a class="s-bar__brand" href="#top"><img class="s-bar__logo" src="assets/logo-green.png" alt="" decoding="async"><span class="s-bar__name">Пермский стиль<span class="s-bar__note"><span class="s-bar__dash"> - </span>территория красоты</span></span></a>
   <div class="s-bar__right">
@@ -392,7 +392,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <fieldset><legend>Время</legend><div class="s-chips" data-s-times></div></fieldset>
       <div class="s-bubble" aria-live="polite"><span class="s-bubble__label">Ваше сообщение</span><p data-s-bubble></p></div>
       <div class="s-send">
-        <a class="s-btn s-btn--wide" data-s-msg="telegram" href="#">Записаться в Telegram</a>
+        <a class="s-btn s-btn--wide" data-s-msg="msg" href="#">Записаться в ВКонтакте</a>
       </div>
       <p class="s-send__note" data-s-copied hidden>Текст скопирован, вставьте его в чат.</p>
       
@@ -455,7 +455,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     </ol>
   </section>
 
-  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Вход в салон с вывеской на Запорожской" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр с розовым покрытием, руки крупно" loading="lazy" decoding="async"></figure><figure><img class="" src="assets/work3.webp" alt="Зона ожидания с диваном и картиной" loading="lazy" decoding="async"></figure></section>
+  <section class="s-photos s-reveal" aria-label="Фото"><figure><img class="" src="assets/work1.webp" alt="Вход в салон с вывеской на Запорожской" loading="lazy" decoding="async"><figcaption>Вход</figcaption></figure><figure><img class="" src="assets/work2.webp" alt="Маникюр с розовым покрытием, руки крупно" loading="lazy" decoding="async"><figcaption>Маникюр</figcaption></figure><figure><img class="" src="assets/work3.webp" alt="Зона ожидания с диваном и картиной" loading="lazy" decoding="async"><figcaption>Зона ожидания</figcaption></figure></section>
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Что обещаем</h2></header>
@@ -490,7 +490,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="s-contacts__actions">
         <a class="s-btn" href="#widget">Записаться</a>
         
-        <a class="s-btn s-btn--ghost" data-s-msg="telegram" href="#">Telegram</a>
+        <a class="s-btn s-btn--ghost" data-s-msg="msg" href="#">Написать в ВКонтакте</a>
       </div>
     </div>
   </section>
@@ -509,6 +509,26 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   }
   apply();
   if (mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script><script id="msg-route">
+(function () {
+  var channel = document.body.dataset.msgChannel;
+  var user = document.body.dataset.msgUser || '';
+  if (!channel) return;
+  addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-s-msg]') : null;
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var bubble = document.querySelector('[data-s-bubble]');
+    var text = bubble ? bubble.textContent : '';
+    if (text && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var note = document.querySelector('[data-s-copied]');
+    if (note) { note.hidden = false; setTimeout(function () { note.hidden = true; }, 5000); }
+    if (channel === 'max') window.open('https://max.ru/' + user, '_blank', 'noopener');
+    else if (channel === 'vk') window.open('https://vk.me/' + user, '_blank', 'noopener');
+    else if (channel === 'tg') window.open('https://t.me/' + user, '_blank', 'noopener');
+  }, true);
 })();
 </script><script id="fix-prod-dock">
 (function () {
